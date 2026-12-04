@@ -1,0 +1,18 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Payment {
+  id          String   @id @default(uuid())
+  amount      Float
+  currency    String   @default("BRL")
+  reference   String   @unique
+  method      String   @default("pix")
+  status      String   @default("success")
+  createdAt   DateTime @default(now())
+}

@@ -1,0 +1,43 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "PayFlow API",
+    "version": "1.0.0",
+    "description": "API de criação e consulta de transações de pagamento"
+  },
+  "paths": {
+    "/api/payments": {
+      "get": {
+        "summary": "Lista todas as transações de pagamento",
+        "responses": {
+          "200": {
+            "description": "Lista de pagamentos retornada com sucesso"
+          }
+        }
+      },
+      "post": {
+        "summary": "Cria uma nova transação de pagamento",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "amount": { "type": "number", "example": 39.9 },
+                  "currency": { "type": "string", "example": "BRL" },
+                  "reference": { "type": "string", "example": "teste-1" },
+                  "method": { "type": "string", "example": "pix" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Pagamento criado com sucesso" },
+          "422": { "description": "Valor inválido (invalid_amount)" }
+        }
+      }
+    }
+  }
+}
