@@ -139,7 +139,6 @@ A documentação foi desenvolvida com Swagger UI, permitindo visualizar os endpo
 
 **Acesso:** http://localhost:3000/api-docs
 
-**GitHub:** https://github.com/Rodrigo1685
 
 **Repositório do projeto:** https://github.com/Rodrigo1685/Desafio
 
