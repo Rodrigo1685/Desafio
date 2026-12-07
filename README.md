@@ -11,6 +11,7 @@ O projeto conta com persistência de dados em banco SQLite por meio do Prisma OR
 - **SQLite** — Banco de dados.
 - **Prisma ORM** — Gerenciamento e persistência dos dados.
 - **Swagger** — Documentação interativa da API.
+- **Juntos Se Faz — Sandbox** — Ambiente de testes para solicitação de pagamentos.
 - **HTML5** — Estrutura da interface web.
 - **CSS3** — Estilização da interface.
 - **JavaScript** — Funcionalidades e comunicação com a API.
@@ -20,6 +21,7 @@ O projeto conta com persistência de dados em banco SQLite por meio do Prisma OR
 - Cadastro de transações de pagamento.
 - Consulta de pagamentos cadastrados.
 - Armazenamento das transações no banco SQLite.
+- Integração com gateway de pagamento em ambiente Sandbox.
 - Validação dos dados enviados.
 - Cálculo do valor total das transações.
 - Documentação interativa com Swagger.
@@ -86,7 +88,23 @@ Lista as transações de pagamento cadastradas.
 
 ### POST `/api/payments`
 
-Cria uma nova transação de pagamento a partir dos dados enviados na requisição.
+Recebe os dados necessários para criar uma nova transação de pagamento.
+
+## 🧰 Ferramentas utilizadas e etapas do processamento
+
+1. **POST `/api/payments`**  
+   Recebe os dados do pagamento enviados à PayFlow API.
+
+2. **Juntos Se Faz — Sandbox**  
+   Envia a solicitação de pagamento ao ambiente de testes do gateway.
+
+3. **Prisma ORM + SQLite**  
+   Armazena os dados da transação, incluindo o identificador e a resposta do gateway.
+
+4. **Resposta JSON da PayFlow API**  
+   Retorna os dados do pagamento registrado pela aplicação.
+
+**Fluxo resumido:** recebimento da solicitação → envio ao gateway → armazenamento no banco de dados → retorno da resposta JSON.
 
 ## 🛠️ Como localizar o arquivo da consulta de pagamentos
 
