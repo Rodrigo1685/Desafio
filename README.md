@@ -12,7 +12,7 @@ O projeto conta com persistência de dados em banco SQLite por meio do Prisma OR
 - **Prisma ORM** — Gerenciamento e persistência dos dados.
 - **Swagger** — Documentação interativa da API.
 - **Juntos Se Faz — Sandbox** — Ambiente de testes para solicitação de pagamentos.
-- **HTML5** — Estrutura da interface web.
+- **HTML** — Estrutura da interface web.
 - **CSS3** — Estilização da interface.
 - **JavaScript** — Funcionalidades e comunicação com a API.
 
